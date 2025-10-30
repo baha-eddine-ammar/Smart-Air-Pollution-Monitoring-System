@@ -1,0 +1,1 @@
+Use sensors like MH-Z19 (CO2), PMS5003 (PM2.5), and a VOC sensor (e.g., CCS811). Connect via UART/USB/serial or I2C as appropriate.

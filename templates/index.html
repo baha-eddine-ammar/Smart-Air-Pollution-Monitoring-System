@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Air Pollution Monitor</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body>
+<h2>Air Pollution Monitor (Raspberry Pi)</h2>
+<canvas id="co2" width="600" height="200"></canvas>
+<canvas id="pm25" width="600" height="200"></canvas>
+<canvas id="voc" width="600" height="200"></canvas>
+<script>
+async function fetchData(){ const r=await fetch('/data'); return r.json(); }
+function createChart(ctx,label,unit){ return new Chart(ctx,{type:'line',data:{labels:[],datasets:[{label:label+' ('+unit+')',data:[],fill:false,tension:0.2}]},options:{animation:false,scales:{x:{display:false}}}}); }
+const c1=createChart(document.getElementById('co2').getContext('2d'),'CO2','ppm');
+const c2=createChart(document.getElementById('pm25').getContext('2d'),'PM2.5','µg/m³');
+const c3=createChart(document.getElementById('voc').getContext('2d'),'VOC','mg/m³');
+async function refresh(){ const d=await fetchData(); const labels=d.map(s=>new Date(s.time).toLocaleTimeString()); c1.data.labels=labels; c1.data.datasets[0].data=d.map(s=>s.co2); c1.update(); c2.data.labels=labels; c2.data.datasets[0].data=d.map(s=>s.pm25); c2.update(); c3.data.labels=labels; c3.data.datasets[0].data=d.map(s=>s.voc); c3.update(); }
+setInterval(refresh,3000); refresh();
+</script></body></html>
